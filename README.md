@@ -116,4 +116,4 @@ From version 0.2.0 on, KSharePreview is **proprietary software**. Anyone, includ
 
 Version 0.1.0 was released under the MIT license, and copies of that version obtained under it remain under the MIT license.
 
-Third-party libraries used by KSharePreview (Python, Qt, PySide6, KDE Frameworks, requests) remain under their own licenses.
+Third-party libraries used by KSharePreview (Python, Qt, PySide6, KDE Frameworks, requests) remain under their own licenses. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

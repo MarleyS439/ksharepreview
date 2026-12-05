@@ -118,4 +118,4 @@ A partir da versão 0.2.0, o KSharePreview é **software proprietário**. Qualqu
 
 A versão 0.1.0 foi publicada sob a licença MIT, e as cópias dessa versão obtidas sob ela continuam sob a licença MIT.
 
-As bibliotecas de terceiros usadas pelo KSharePreview (Python, Qt, PySide6, KDE Frameworks, requests) continuam sob suas próprias licenças.
+As bibliotecas de terceiros usadas pelo KSharePreview (Python, Qt, PySide6, KDE Frameworks, requests) continuam sob suas próprias licenças. Veja [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
