@@ -28,7 +28,8 @@
       <li xml:lang="pt-BR">Filtre todas as meta tags e copie-as em JSON</li>
     </ul>
   </description>
-  <url type="homepage">https://github.com/MarleyS439/ksharepreview</url>
+  <url type="homepage">https://marleys439.github.io/ksharepreview/</url>
+  <url type="vcs-browser">https://github.com/MarleyS439/ksharepreview</url>
   <url type="bugtracker">https://github.com/MarleyS439/ksharepreview/issues</url>
   <launchable type="desktop-id">io.github.marleys439.ksharepreview.desktop</launchable>
   <provides>

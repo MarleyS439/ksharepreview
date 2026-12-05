@@ -26,7 +26,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/MarleyS439/ksharepreview"
+Homepage = "https://marleys439.github.io/ksharepreview/"
 Repository = "https://github.com/MarleyS439/ksharepreview"
 Issues = "https://github.com/MarleyS439/ksharepreview/issues"
 

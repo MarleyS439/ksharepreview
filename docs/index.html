@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto" data-lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KSharePreview — See how any link will look when shared</title>
+  <meta name="description" content="KSharePreview is a native KDE Plasma 6 app that shows how a link will look when shared on social networks and chat apps. It reads OpenGraph, Twitter/X Card and HTML metadata, previews the share cards and lists every banner and icon." />
+  <link rel="canonical" href="https://marleys439.github.io/ksharepreview/" />
+  <meta name="theme-color" content="#1d99f3" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1e20" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KSharePreview" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:url" content="https://marleys439.github.io/ksharepreview/" />
+  <meta property="og:title" content="KSharePreview — See how any link will look when shared" />
+  <meta property="og:description" content="Paste a URL and preview its large and compact share cards, every banner and icon with its size, and all OpenGraph, Twitter/X and HTML meta tags. A native app for KDE Plasma 6." />
+  <meta property="og:image" content="https://marleys439.github.io/ksharepreview/screenshots/preview.png" />
+  <meta property="og:image:secure_url" content="https://marleys439.github.io/ksharepreview/screenshots/preview.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1152" />
+  <meta property="og:image:height" content="720" />
+  <meta property="og:image:alt" content="KSharePreview window showing a link as a large card and as a compact card" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KSharePreview — See how any link will look when shared" />
+  <meta name="twitter:description" content="Preview share cards, banners, icons and every OpenGraph, Twitter/X and HTML meta tag of any URL. A native app for KDE Plasma 6." />
+  <meta name="twitter:image" content="https://marleys439.github.io/ksharepreview/screenshots/preview.png" />
+  <meta name="twitter:image:alt" content="KSharePreview window showing a link as a large card and as a compact card" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/ksharepreview.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Plasma Top Panel -->
+  <header class="plasma-panel" role="banner">
+    <div class="container panel-inner">
+      <a href="#top" class="brand" aria-label="KSharePreview home">
+        <img src="assets/ksharepreview.svg" alt="KSharePreview" width="28" height="28" class="brand-icon" />
+        <span class="brand-name">KSharePreview</span>
+        <span class="badge-plasma" data-i18n="panelBadge">KDE Plasma 6</span>
+      </a>
+
+      <nav class="panel-nav" aria-label="Primary navigation">
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#reads" data-i18n="navReads">What it reads</a>
+        <a href="#privacy" data-i18n="navPrivacy">Privacy</a>
+        <a href="#install" data-i18n="navInstall">Install</a>
+        <a href="https://marleys439.github.io/" data-i18n="navApps">More apps</a>
+      </nav>
+
+      <div class="panel-actions">
+        <button id="langToggle" type="button" class="breeze-toolbtn" title="Switch language / Trocar idioma" aria-label="Switch language">
+          <span class="toolbtn-label" id="langLabel">PT</span>
+        </button>
+        <button id="themeToggle" type="button" class="breeze-toolbtn" title="Toggle Breeze Light/Dark" aria-label="Toggle Breeze Light/Dark">
+          <svg id="themeIconSun" class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <svg id="themeIconMoon" class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+          <span class="toolbtn-label" id="themeLabel">Dark</span>
+        </button>
+        <a href="https://github.com/MarleyS439/ksharepreview" target="_blank" rel="noopener noreferrer" class="breeze-btn breeze-btn-ghost">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="18" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="18" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M8.3 10.7l7.4-4.4M8.3 13.3l7.4 4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span data-i18n="heroKicker">Link preview inspector · native to KDE Plasma</span>
+          </div>
+          <h1 data-i18n="heroTitle">See how any link will look when it is shared</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            Paste a URL and KSharePreview reads the page's OpenGraph, Twitter/X Card and HTML metadata, previews the share cards, lists every banner and icon with its real size, and lets you copy or save what it found. A lightweight Python, PySide6 and Kirigami app with the Breeze look.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#install" class="breeze-btn breeze-btn-primary">
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span data-i18n="ctaInstall">Install</span>
+            </a>
+            <a href="https://github.com/MarleyS439/ksharepreview" target="_blank" rel="noopener noreferrer" class="breeze-btn breeze-btn-secondary">
+              <span data-i18n="ctaSource">Source code</span>
+            </a>
+          </div>
+
+          <ul class="tech-chips" aria-label="Highlights">
+            <li class="chip"><span class="dot dot-blue"></span> PySide6 · Kirigami · Breeze</li>
+            <li class="chip"><span class="dot dot-green"></span> <span data-i18n="chipPrivacy">No account, no telemetry</span></li>
+            <li class="chip"><span class="dot dot-purple"></span> <span data-i18n="chipLang">English &amp; Brazilian Portuguese</span></li>
+            <li class="chip"><span class="dot dot-orange"></span> <span data-i18n="chipFree">Free to download and use</span></li>
+          </ul>
+        </div>
+
+        <!-- Breeze Window Frame -->
+        <div class="breeze-window" role="region" aria-label="KSharePreview preview">
+          <div class="breeze-titlebar">
+            <div class="titlebar-left">
+              <img src="assets/ksharepreview.svg" alt="" width="18" height="18" />
+              <span class="titlebar-text">KSharePreview</span>
+            </div>
+            <div class="titlebar-tabs" role="tablist" aria-label="App screens">
+              <button type="button" role="tab" aria-selected="true" class="win-tab active" data-screen="preview" data-i18n="tabPreview">Preview</button>
+              <button type="button" role="tab" aria-selected="false" class="win-tab" data-screen="images" data-i18n="tabImages">Banners &amp; Images</button>
+              <button type="button" role="tab" aria-selected="false" class="win-tab" data-screen="metadata" data-i18n="tabMetadata">Metadata</button>
+            </div>
+            <div class="titlebar-buttons" aria-hidden="true">
+              <span class="win-ctl win-min"></span>
+              <span class="win-ctl win-max"></span>
+              <span class="win-ctl win-close"></span>
+            </div>
+          </div>
+
+          <div class="breeze-viewport">
+            <button type="button" class="viewport-zoom" title="Enlarge screenshot" aria-label="Enlarge screenshot">
+              <img id="previewImage" data-shot="preview" src="screenshots/preview.png" width="1152" height="720" alt="KSharePreview window showing a link as a large card and as a compact card" />
+              <span class="zoom-pill" data-i18n="zoomHint">Click to enlarge</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="featEyebrow">What it does</span>
+          <h2 data-i18n="featTitle">Check a link before you post it</h2>
+          <p data-i18n="featSub">
+            Find out whether the title, description and banner are right, and see exactly which tags a page declares, without posting it anywhere.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="breeze-card accent-blue">
+            <div class="card-header">
+              <span class="card-icon icon-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 13h18M7 16.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 10.5l3-3 2.5 2.5 2-2 3.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <h3 data-i18n="f1Title">Large &amp; Compact Cards</h3>
+            </div>
+            <p data-i18n="f1Desc">
+              The link as a large card (as on X, Discord and Telegram) and as a compact card (as on WhatsApp, Slack and LinkedIn), with banner, site name, title, description, card type, address and theme color.
+            </p>
+          </article>
+
+          <article class="breeze-card accent-purple">
+            <div class="card-header">
+              <span class="card-icon icon-purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="8.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M21 15l-5-5L5 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <h3 data-i18n="f2Title">Banners &amp; Images</h3>
+            </div>
+            <p data-i18n="f2Desc">
+              Every image the page declares, from og:image to the favicon, with its real size in pixels and its address. Copy the address, save the image to a file or open it in the browser.
+            </p>
+          </article>
+
+          <article class="breeze-card accent-orange">
+            <div class="card-header">
+              <span class="card-icon icon-orange" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17.5" cy="16.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.7 18.7L22 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+              <h3 data-i18n="f3Title">Every Meta Tag</h3>
+            </div>
+            <p data-i18n="f3Desc">
+              All og:*, twitter:* and meta tags, plus title, canonical and icon, grouped by kind. A filter narrows the list as you type, each value has a copy button and Copy JSON copies everything.
+            </p>
+          </article>
+
+          <article class="breeze-card accent-green">
+            <div class="card-header">
+              <span class="card-icon icon-green" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 01-14.3 4.9M4 12a8 8 0 0114.3-4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18.5 3v4.3h-4.3M5.5 21v-4.3h4.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <h3 data-i18n="f4Title">Works with Picky Sites</h3>
+            </div>
+            <p data-i18n="f4Desc">
+              When a site answers 400, 403, 406 or 429, the request is retried with other common user agents, and error pages that still carry OpenGraph tags are read anyway. Redirects are followed and the final address is shown.
+            </p>
+          </article>
+
+          <article class="breeze-card accent-teal">
+            <div class="card-header">
+              <span class="card-icon icon-teal" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              </span>
+              <h3 data-i18n="f5Title">Quick to Use</h3>
+            </div>
+            <p data-i18n-html="f5Desc">
+              Paste with one click and press Enter; <code>example.com</code> is enough. Pick one of the recent links, or start it with a link: <code>ksharepreview https://example.com</code>.
+            </p>
+          </article>
+
+          <article class="breeze-card accent-indigo">
+            <div class="card-header">
+              <span class="card-icon icon-indigo" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 21h8M12 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3 8h18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              </span>
+              <h3 data-i18n="f6Title">Native to Plasma</h3>
+            </div>
+            <p data-i18n="f6Desc">
+              Built with Kirigami and the KDE desktop style, so it matches Breeze Light or Breeze Dark. The interface is in English or Brazilian Portuguese, following the system language.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- What it reads Section -->
+    <section id="reads" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="readsEyebrow">What it reads</span>
+          <h2 data-i18n="readsTitle">The tags social networks and chat apps look for</h2>
+          <p data-i18n="readsSub">Title and description come from OpenGraph first, then Twitter/X, then plain HTML, so you see which value wins.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <h3>OpenGraph</h3>
+            <p data-i18n-html="r1Desc">Every <code>og:*</code> tag, such as <code>og:title</code>, <code>og:description</code>, <code>og:site_name</code>, <code>og:type</code>, <code>og:image</code>, <code>og:image:secure_url</code> and <code>og:image:url</code>.</p>
+          </div>
+          <div class="pillar-card">
+            <h3>Twitter / X Cards</h3>
+            <p data-i18n-html="r2Desc">Every <code>twitter:*</code> tag, such as <code>twitter:card</code>, <code>twitter:title</code>, <code>twitter:description</code>, <code>twitter:site</code>, <code>twitter:image</code> and <code>twitter:image:src</code>.</p>
+          </div>
+          <div class="pillar-card">
+            <h3 data-i18n="r3Title">HTML Metadata</h3>
+            <p data-i18n-html="r3Desc">The <code>&lt;title&gt;</code>, every other <code>&lt;meta&gt;</code> tag (such as <code>description</code> and <code>theme-color</code>), <code>rel=canonical</code> and <code>rel=icon</code>.</p>
+          </div>
+          <div class="pillar-card">
+            <h3 data-i18n="r4Title">Icons &amp; Banners</h3>
+            <p data-i18n-html="r4Desc">The banners above, <code>apple-touch-icon</code> and the favicon (or <code>/favicon.ico</code> when the page declares no icon), each downloaded to show it and measure its size.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Section -->
+    <section id="privacy" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="privEyebrow">Privacy</span>
+          <h2 data-i18n="privTitle">It only connects to the addresses you ask it to analyze</h2>
+          <p data-i18n="privSub">No account, no telemetry and no update check. These are all the requests it makes.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <h3 data-i18n="p1Title">The Page You Typed</h3>
+            <p data-i18n="p1Desc">Analyze downloads that page, following redirects, with a desktop browser user agent and in the interface language. If the site refuses, up to three more requests are made with other common user agents (WhatsApp, Facebook's link preview crawler and a generic one).</p>
+          </div>
+          <div class="pillar-card">
+            <h3 data-i18n="p2Title">Then Its Images</h3>
+            <p data-i18n="p2Desc">The banners and icons the page declares are downloaded to show them and measure their size. Save Image downloads that image again into the file you chose; Open hands the address to your web browser.</p>
+          </div>
+          <div class="pillar-card">
+            <h3 data-i18n="p3Title">Nothing Kept</h3>
+            <p data-i18n="p3Desc">Recent links live in memory only and are gone when you close the app. It saves no settings or history, writes only the images you choose to save, and reads the clipboard only when you click Paste.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compatibility Section -->
+    <section id="compatibility" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="compatEyebrow">Requirements</span>
+          <h2 data-i18n="compatTitle">Made for KDE Plasma 6</h2>
+          <p data-i18n="compatSub">On KDE Plasma 6 most of these are already installed. If something is missing, the installer stops and prints the command for your distribution, for you to run yourself.</p>
+        </div>
+
+        <div class="compat-table-wrap">
+          <table class="compat-table">
+            <thead>
+              <tr>
+                <th data-i18n="cColComponent">Requirement</th>
+                <th data-i18n="cColDetails">Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong data-i18n="cRowDeskLabel">Desktop</strong></td>
+                <td data-i18n="cRowDeskVal">Linux with KDE Plasma 6 (Kirigami from KDE Frameworks 6, QtQuick.Dialogs and the KDE desktop style for Qt Quick for the Breeze look).</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="cRowPyLabel">Python</strong></td>
+                <td data-i18n-html="cRowPyVal">Python 3.11+, <code>requests</code> and PySide6 6.6+ from your distribution, not from pip, so it can load the system's Kirigami.</td>
+              </tr>
+              <tr>
+                <td><strong>Arch, CachyOS, EndeavourOS, Manjaro</strong></td>
+                <td><code><span class="nw">sudo</span> <span class="nw">pacman</span> <span class="nw">-S</span> <span class="nw">--needed</span> <span class="nw">python</span> <span class="nw">pyside6</span> <span class="nw">python-requests</span> <span class="nw">kirigami</span> <span class="nw">qt6-declarative</span> <span class="nw">qqc2-desktop-style</span></code></td>
+              </tr>
+              <tr>
+                <td><strong>Debian, Ubuntu, KDE neon</strong></td>
+                <td><code><span class="nw">sudo</span> <span class="nw">apt</span> <span class="nw">install</span> <span class="nw">python3</span> <span class="nw">python3-pyside6.qtcore</span> <span class="nw">python3-pyside6.qtgui</span> <span class="nw">python3-pyside6.qtwidgets</span> <span class="nw">python3-pyside6.qtnetwork</span> <span class="nw">python3-pyside6.qtqml</span> <span class="nw">python3-pyside6.qtquick</span> <span class="nw">python3-pyside6.qtquickcontrols2</span> <span class="nw">python3-requests</span> <span class="nw">qml6-module-org-kde-kirigami</span> <span class="nw">qml6-module-qtquick-dialogs</span> <span class="nw">qml6-module-org-kde-desktop</span></code></td>
+              </tr>
+              <tr>
+                <td><strong>Fedora</strong></td>
+                <td><code><span class="nw">sudo</span> <span class="nw">dnf</span> <span class="nw">install</span> <span class="nw">python3</span> <span class="nw">python3-pyside6</span> <span class="nw">python3-requests</span> <span class="nw">kf6-kirigami</span> <span class="nw">qt6-qtdeclarative</span> <span class="nw">kf6-qqc2-desktop-style</span></code></td>
+              </tr>
+              <tr>
+                <td><strong>openSUSE</strong></td>
+                <td><code><span class="nw">sudo</span> <span class="nw">zypper</span> <span class="nw">install</span> <span class="nw">python3</span> <span class="nw">python3-pyside6</span> <span class="nw">python3-requests</span> <span class="nw">kf6-kirigami-imports</span> <span class="nw">qt6-declarative-imports</span> <span class="nw">kf6-qqc2-desktop-style</span></code></td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="cRowLangLabel">Language</strong></td>
+                <td data-i18n-html="cRowLangVal">English and Brazilian Portuguese, chosen from the system language (<code>LANGUAGE</code>, <code>LC_ALL</code>, <code>LC_MESSAGES</code> and <code>LANG</code>).</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="cRowLicLabel">License</strong></td>
+                <td data-i18n-html="cRowLicVal">Proprietary, free of charge: anyone, including companies, may download, install and use it on any number of computers. Redistributing, selling or modifying it needs written permission. See the <a href="https://github.com/MarleyS439/ksharepreview/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install Section -->
+    <section id="install" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="instEyebrow">Install</span>
+          <h2 data-i18n="instTitle">One command, for your user only</h2>
+          <p data-i18n-html="instSub">
+            The installer shows what it will do and asks before changing anything. It installs under <code>~/.local</code> (program, translations, launcher, menu entry, icon and AppStream metadata), never uses <code>sudo</code> and can be run again to update. Then open KSharePreview from the application menu.
+          </p>
+        </div>
+
+        <div class="install-box">
+          <div class="install-tabs" role="tablist" aria-label="Install methods">
+            <button type="button" role="tab" aria-selected="true" class="inst-tab active" data-install="script" data-i18n="tabScript">Install script</button>
+            <button type="button" role="tab" aria-selected="false" class="inst-tab" data-install="options" data-i18n="tabOptions">Options</button>
+            <button type="button" role="tab" aria-selected="false" class="inst-tab" data-install="source" data-i18n="tabSource">From source</button>
+          </div>
+
+          <div class="install-pane active" id="pane-script">
+            <div class="pane-head">
+              <div>
+                <h3 data-i18n="scriptTitle">Install with curl</h3>
+                <p data-i18n="scriptNote">An install of version 0.1.0 made with pip or pipx is detected and replaced.</p>
+              </div>
+              <a href="https://github.com/MarleyS439/ksharepreview/blob/main/install.sh" target="_blank" rel="noopener noreferrer" class="breeze-btn breeze-btn-secondary" data-i18n="btnReadScript">Read the script</a>
+            </div>
+            <div class="code-wrap">
+              <pre><code id="cmd-script">curl -fsSL https://raw.githubusercontent.com/MarleyS439/ksharepreview/main/install.sh | bash</code></pre>
+              <button type="button" class="copy-btn" data-copy="cmd-script" data-i18n="btnCopy">Copy</button>
+            </div>
+          </div>
+
+          <div class="install-pane" id="pane-options">
+            <div class="pane-head">
+              <div>
+                <h3 data-i18n="optionsTitle">Options go after bash -s --</h3>
+                <p data-i18n-html="optionsNote"><code>--dry-run</code> shows what would be done without changing anything, <code>--uninstall</code> removes KSharePreview, <code>--ref v0.2.0</code> installs a specific release, <code>--yes</code> skips the confirmation, <code>--prefix DIR</code> installs somewhere other than <code>~/.local</code> and <code>--ignore-deps</code> installs even if dependencies are missing.</p>
+              </div>
+            </div>
+            <div class="code-wrap">
+              <pre><code id="cmd-dryrun">curl -fsSL https://raw.githubusercontent.com/MarleyS439/ksharepreview/main/install.sh | bash -s -- --dry-run</code></pre>
+              <button type="button" class="copy-btn" data-copy="cmd-dryrun" data-i18n="btnCopy">Copy</button>
+            </div>
+            <div class="code-wrap" style="margin-top: 10px;">
+              <pre><code id="cmd-uninstall">curl -fsSL https://raw.githubusercontent.com/MarleyS439/ksharepreview/main/install.sh | bash -s -- --uninstall</code></pre>
+              <button type="button" class="copy-btn" data-copy="cmd-uninstall" data-i18n="btnCopy">Copy</button>
+            </div>
+            <div class="code-wrap" style="margin-top: 10px;">
+              <pre><code id="cmd-ref">curl -fsSL https://raw.githubusercontent.com/MarleyS439/ksharepreview/main/install.sh | bash -s -- --ref v0.2.0</code></pre>
+              <button type="button" class="copy-btn" data-copy="cmd-ref" data-i18n="btnCopy">Copy</button>
+            </div>
+          </div>
+
+          <div class="install-pane" id="pane-source">
+            <div class="pane-head">
+              <div>
+                <h3 data-i18n="sourceTitle">From the repository</h3>
+                <p data-i18n-html="sourceNote">Same installer and options, from a clone you can read first. <code>./uninstall.sh</code> removes it, and <code>python3 -m ksharepreview.main</code> runs it from the source tree without installing.</p>
+              </div>
+            </div>
+            <div class="code-wrap">
+              <pre><code id="cmd-source">git clone https://github.com/MarleyS439/ksharepreview.git
+cd ksharepreview
+./install.sh</code></pre>
+              <button type="button" class="copy-btn" data-copy="cmd-source" data-i18n="btnCopy">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="plasma-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/ksharepreview.svg" alt="KSharePreview" width="24" height="24" />
+        <span><strong>KSharePreview</strong> · &copy; 2026 MarleyS439 · <span data-i18n="footLicense">Proprietary, free to download and use</span></span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/MarleyS439/ksharepreview" target="_blank" rel="noopener noreferrer" data-i18n="footRepo">Repository</a>
+        <a href="https://github.com/MarleyS439/ksharepreview/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="https://github.com/MarleyS439/ksharepreview/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="footLicenseLink">License</a>
+        <a href="https://marleys439.github.io/" data-i18n="footApps">All apps</a>
+      </div>
+      <p class="footer-note" data-i18n="footNote">Version 0.1.0 was released under the MIT license, and copies of it obtained under that license remain MIT. KSharePreview is an independent project, not made by KDE. KDE® and Plasma® are trademarks of KDE e.V.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+    <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Close">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
