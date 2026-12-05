@@ -1,0 +1,139 @@
+# Brazilian Portuguese translation of KSharePreview.
+# Copyright © 2026 MarleyS439. All rights reserved.
+# This file is part of KSharePreview and is covered by its LICENSE.
+#
+# Source strings are English. Placeholders: %1 (QML) and {name} (Python)
+# must be kept as they are.
+msgid ""
+msgstr ""
+"Project-Id-Version: KSharePreview 0.2.0\n"
+"PO-Revision-Date: 2026-12-05 00:00-0300\n"
+"Last-Translator: MarleyS439\n"
+"Language-Team: Brazilian Portuguese\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: ksharepreview/qml/Main.qml
+msgid "KSharePreview — Link & Metadata Preview"
+msgstr "KSharePreview — Prévia de Links e Metadados"
+
+msgid "Save Image"
+msgstr "Salvar imagem"
+
+msgid "Images (*.png *.jpg *.jpeg *.webp *.ico)"
+msgstr "Imagens (*.png *.jpg *.jpeg *.webp *.ico)"
+
+msgid "All files (*)"
+msgstr "Todos os arquivos (*)"
+
+msgid "Copy JSON"
+msgstr "Copiar JSON"
+
+msgid "Open Link"
+msgstr "Abrir link"
+
+msgid "Paste or type a URL (e.g. https://example.com)"
+msgstr "Cole ou digite uma URL (ex.: https://example.com)"
+
+msgid "Paste"
+msgstr "Colar"
+
+msgid "Fetching…"
+msgstr "Buscando…"
+
+msgid "Analyze"
+msgstr "Analisar"
+
+msgid "Recent:"
+msgstr "Recentes:"
+
+msgid "Preview"
+msgstr "Pré-visualização"
+
+msgid "Banners & Images (%1)"
+msgstr "Banners e imagens (%1)"
+
+msgid "Metadata (%1)"
+msgstr "Metadados (%1)"
+
+msgid "Paste a link above to preview it"
+msgstr "Cole um link acima para visualizar"
+
+msgid ""
+"See how the link looks when shared (OpenGraph, Twitter/X Cards) and download "
+"its banners and metadata."
+msgstr ""
+"Veja como o link aparece ao ser compartilhado (OpenGraph, Twitter/X Cards) e "
+"baixe os banners e metadados."
+
+msgid "Large Card (X / Discord / Telegram)"
+msgstr "Card grande (X / Discord / Telegram)"
+
+msgid "No banner image (og:image / twitter:image)"
+msgstr "Sem imagem de banner (og:image / twitter:image)"
+
+msgid "Compact Card (WhatsApp / Slack / LinkedIn)"
+msgstr "Card compacto (WhatsApp / Slack / LinkedIn)"
+
+msgid "No images found at this URL"
+msgstr "Nenhuma imagem encontrada nesta URL"
+
+msgid "Loading dimensions…"
+msgstr "Carregando dimensões…"
+
+msgid "Copy URL"
+msgstr "Copiar URL"
+
+msgid "Image URL"
+msgstr "URL da imagem"
+
+msgid "Save Image…"
+msgstr "Salvar imagem…"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Filter metadata (e.g. og:, twitter:, title, description)…"
+msgstr "Filtrar metadados (ex.: og:, twitter:, title, description)…"
+
+msgid "Copy value"
+msgstr "Copiar valor"
+
+#: ksharepreview/main.py
+msgid "Usage: ksharepreview [URL]"
+msgstr "Uso: ksharepreview [URL]"
+
+#: ksharepreview/backend.py
+msgid "Enter a URL to analyze."
+msgstr "Informe uma URL para analisar."
+
+msgid "Metadata loaded ({count} tags)."
+msgstr "Metadados carregados ({count} tags)."
+
+msgid "Could not fetch the URL: {error}"
+msgstr "Erro ao buscar a URL: {error}"
+
+msgid "{label} copied to the clipboard."
+msgstr "Copiado para a área de transferência: {label}."
+
+msgid "Text"
+msgstr "Texto"
+
+msgid "Metadata JSON copied."
+msgstr "JSON de metadados copiado."
+
+msgid "Image saved as {name}"
+msgstr "Imagem salva como {name}"
+
+msgid "Could not save the image: {error}"
+msgstr "Erro ao salvar a imagem: {error}"
+
+#: ksharepreview/metadata.py
+msgid "Enter a valid URL."
+msgstr "Informe uma URL válida."
+
+msgid "Invalid URL. Example: https://example.com"
+msgstr "URL inválida. Exemplo: https://example.com"

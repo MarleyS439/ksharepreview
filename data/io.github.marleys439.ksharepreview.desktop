@@ -10,5 +10,5 @@ Icon=io.github.marleys439.ksharepreview
 Terminal=false
 Categories=Network;Utility;Qt;KDE;
 Keywords=share;preview;opengraph;twitter;metadata;link;banner;kde;
+Keywords[pt_BR]=compartilhar;prévia;visualizar;opengraph;twitter;metadados;link;banner;kde;
 StartupNotify=true
-X-KDE-Wayland-Interfaces=org_kde_plasma_window_management

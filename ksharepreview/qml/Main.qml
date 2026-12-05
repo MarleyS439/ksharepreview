@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LicenseRef-KSharePreview-Proprietary
+// Copyright © 2026 MarleyS439. All rights reserved.
 import QtQuick
 import QtQuick.Controls as Controls
 import QtQuick.Layouts
@@ -6,7 +8,7 @@ import org.kde.kirigami as Kirigami
 
 Kirigami.ApplicationWindow {
     id: root
-    title: "KSharePreview — Prévia de Links & Metadados"
+    title: l10n.tr("KSharePreview — Link & Metadata Preview")
     width: 620
     height: 680
     minimumWidth: 500
@@ -25,10 +27,10 @@ Kirigami.ApplicationWindow {
 
     FileDialog {
         id: saveImgDialog
-        title: "Salvar Imagem"
+        title: l10n.tr("Save Image")
         fileMode: FileDialog.SaveFile
         defaultSuffix: "png"
-        nameFilters: ["Imagens (*.png *.jpg *.jpeg *.webp *.ico)", "Todos (*)"]
+        nameFilters: [l10n.tr("Images (*.png *.jpg *.jpeg *.webp *.ico)"), l10n.tr("All files (*)")]
         onAccepted: backend.saveImageToFile(root.pendingSaveImageUrl, selectedFile.toString())
     }
 
@@ -38,13 +40,13 @@ Kirigami.ApplicationWindow {
 
         actions: [
             Kirigami.Action {
-                text: "Copiar JSON"
+                text: l10n.tr("Copy JSON")
                 icon.name: "edit-copy"
                 enabled: backend.hasData
                 onTriggered: backend.copyMetadataJson()
             },
             Kirigami.Action {
-                text: "Abrir Link"
+                text: l10n.tr("Open Link")
                 icon.name: "internet-web-browser"
                 enabled: backend.hasData
                 onTriggered: backend.openExternalUrl(backend.metadata.final_url || "")
@@ -55,7 +57,7 @@ Kirigami.ApplicationWindow {
             anchors.fill: parent
             spacing: Kirigami.Units.mediumSpacing
 
-            // Barra de entrada de URL
+            // URL input bar
             Kirigami.AbstractCard {
                 Layout.fillWidth: true
                 contentItem: ColumnLayout {
@@ -68,13 +70,13 @@ Kirigami.ApplicationWindow {
                             id: urlField
                             Layout.fillWidth: true
                             text: backend.initialUrl
-                            placeholderText: "Cole ou digite uma URL (ex: https://github.com/KDE)"
+                            placeholderText: l10n.tr("Paste or type a URL (e.g. https://example.com)")
                             selectByMouse: true
                             onAccepted: backend.fetchUrl(text)
                         }
 
                         Controls.Button {
-                            text: "Colar"
+                            text: l10n.tr("Paste")
                             icon.name: "edit-paste"
                             onClicked: {
                                 var txt = backend.pasteFromClipboard();
@@ -86,7 +88,7 @@ Kirigami.ApplicationWindow {
                         }
 
                         Controls.Button {
-                            text: backend.loading ? "Buscando..." : "Analisar"
+                            text: backend.loading ? l10n.tr("Fetching…") : l10n.tr("Analyze")
                             icon.name: "edit-find"
                             highlighted: true
                             enabled: !backend.loading
@@ -106,7 +108,7 @@ Kirigami.ApplicationWindow {
                         Layout.fillWidth: true
                         spacing: 6
                         Controls.Label {
-                            text: "Recentes:"
+                            text: l10n.tr("Recent:")
                             font.pointSize: Kirigami.Theme.smallFont.pointSize
                             opacity: 0.7
                         }
@@ -129,54 +131,65 @@ Kirigami.ApplicationWindow {
                 }
             }
 
-            // Abas principais
+            // Main tabs
             Controls.TabBar {
                 id: mainTabs
                 Layout.fillWidth: true
                 currentIndex: root.currentTab
                 onCurrentIndexChanged: root.currentTab = currentIndex
-                Controls.TabButton { text: "Pré-visualização" }
-                Controls.TabButton { text: "Banners & Imagens (" + ((backend.metadata.images || []).length) + ")" }
-                Controls.TabButton { text: "Metadados (" + ((backend.metadata.tags || []).length) + ")" }
+                Controls.TabButton { text: l10n.tr("Preview") }
+                Controls.TabButton { text: l10n.tr("Banners & Images (%1)").arg((backend.metadata.images || []).length) }
+                Controls.TabButton { text: l10n.tr("Metadata (%1)").arg((backend.metadata.tags || []).length) }
             }
 
-            // Estado vazio
+            // Empty state
             Kirigami.PlaceholderMessage {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 visible: !backend.hasData && !backend.loading
                 icon.name: "globe"
-                text: "Cole um link acima para visualizar"
-                explanation: "Veja como o link aparece ao compartilhar (OpenGraph, Twitter/X Cards) e baixe os banners e metadados."
+                text: l10n.tr("Paste a link above to preview it")
+                explanation: l10n.tr("See how the link looks when shared (OpenGraph, Twitter/X Cards) and download its banners and metadata.")
             }
 
-            // Conteúdo
+            // Content
             StackLayout {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 visible: backend.hasData
                 currentIndex: root.currentTab
 
-                // ABA 0: Pré-visualização (Card Grande + Card Compacto)
+                // TAB 0: Preview (large card + compact card)
                 Controls.ScrollView {
                     id: previewScroll
                     clip: true
                     contentWidth: availableWidth
 
-                    ColumnLayout {
-                        width: previewScroll.availableWidth
-                        spacing: Kirigami.Units.largeSpacing
+                    GridLayout {
+                        id: previewGrid
+                        // Social cards are narrow: keep a realistic width and, on wide
+                        // windows, show the two cards side by side
+                        readonly property bool wide: previewScroll.availableWidth >= Kirigami.Units.gridUnit * 50
+                        width: Math.min(previewScroll.availableWidth, Kirigami.Units.gridUnit * (wide ? 62 : 36))
+                        x: (previewScroll.availableWidth - width) / 2
+                        flow: GridLayout.TopToBottom
+                        rows: wide ? 2 : 4
+                        rowSpacing: Kirigami.Units.largeSpacing
+                        columnSpacing: Kirigami.Units.largeSpacing * 2
 
-                        Kirigami.Heading { level: 3; text: "Card Grande (X / Discord / Telegram)" }
+                        Kirigami.Heading { level: 3; text: l10n.tr("Large Card (X / Discord / Telegram)"); Layout.fillWidth: true }
 
                         Kirigami.AbstractCard {
                             Layout.fillWidth: true
+                            Layout.alignment: Qt.AlignTop
+                            Layout.horizontalStretchFactor: 34
                             contentItem: ColumnLayout {
                                 spacing: Kirigami.Units.smallSpacing
 
                                 Rectangle {
                                     Layout.fillWidth: true
-                                    Layout.preferredHeight: 240
+                                    // og:image recommended ratio is 1.91:1 (1200 x 630)
+                                    Layout.preferredHeight: Math.round(width / 1.91)
                                     radius: 6
                                     clip: true
                                     color: Kirigami.Theme.alternateBackgroundColor
@@ -192,7 +205,7 @@ Kirigami.ApplicationWindow {
                                     Controls.Label {
                                         anchors.centerIn: parent
                                         visible: !backend.metadata.banner_url || largeBannerImg.status === Image.Error
-                                        text: "Sem imagem de banner (og:image / twitter:image)"
+                                        text: l10n.tr("No banner image (og:image / twitter:image)")
                                         opacity: 0.65
                                     }
                                 }
@@ -210,6 +223,7 @@ Kirigami.ApplicationWindow {
                                     }
                                     Controls.Label {
                                         text: (backend.metadata.site_name || backend.metadata.domain || "").toUpperCase()
+                                        textFormat: Text.PlainText
                                         font.pointSize: Kirigami.Theme.smallFont.pointSize
                                         font.bold: true
                                         opacity: 0.7
@@ -219,6 +233,7 @@ Kirigami.ApplicationWindow {
                                     Controls.Label {
                                         visible: !!(backend.metadata.card_type)
                                         text: backend.metadata.card_type || ""
+                                        textFormat: Text.PlainText
                                         font.pointSize: Kirigami.Theme.smallFont.pointSize
                                         opacity: 0.6
                                     }
@@ -227,6 +242,7 @@ Kirigami.ApplicationWindow {
                                 Kirigami.Heading {
                                     level: 3
                                     text: backend.metadata.title || ""
+                                    textFormat: Text.PlainText
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
                                 }
@@ -234,6 +250,7 @@ Kirigami.ApplicationWindow {
                                 Controls.Label {
                                     visible: !!(backend.metadata.description)
                                     text: backend.metadata.description || ""
+                                    textFormat: Text.PlainText
                                     wrapMode: Text.WordWrap
                                     maximumLineCount: 3
                                     elide: Text.ElideRight
@@ -243,6 +260,7 @@ Kirigami.ApplicationWindow {
 
                                 Controls.Label {
                                     text: backend.metadata.final_url || ""
+                                    textFormat: Text.PlainText
                                     font.pointSize: Kirigami.Theme.smallFont.pointSize
                                     color: Kirigami.Theme.linkColor
                                     elide: Text.ElideRight
@@ -251,10 +269,12 @@ Kirigami.ApplicationWindow {
                             }
                         }
 
-                        Kirigami.Heading { level: 3; text: "Card Compacto (WhatsApp / Slack / LinkedIn)" }
+                        Kirigami.Heading { level: 3; text: l10n.tr("Compact Card (WhatsApp / Slack / LinkedIn)"); Layout.fillWidth: true }
 
                         Kirigami.AbstractCard {
                             Layout.fillWidth: true
+                            Layout.alignment: Qt.AlignTop
+                            Layout.horizontalStretchFactor: 26
                             contentItem: RowLayout {
                                 spacing: Kirigami.Units.mediumSpacing
 
@@ -285,6 +305,7 @@ Kirigami.ApplicationWindow {
                                     spacing: 4
                                     Controls.Label {
                                         text: backend.metadata.domain || ""
+                                        textFormat: Text.PlainText
                                         font.pointSize: Kirigami.Theme.smallFont.pointSize
                                         opacity: 0.7
                                         elide: Text.ElideRight
@@ -292,6 +313,7 @@ Kirigami.ApplicationWindow {
                                     }
                                     Controls.Label {
                                         text: backend.metadata.title || ""
+                                        textFormat: Text.PlainText
                                         font.bold: true
                                         wrapMode: Text.WordWrap
                                         maximumLineCount: 2
@@ -301,6 +323,7 @@ Kirigami.ApplicationWindow {
                                     Controls.Label {
                                         visible: !!(backend.metadata.description)
                                         text: backend.metadata.description || ""
+                                        textFormat: Text.PlainText
                                         font.pointSize: Kirigami.Theme.smallFont.pointSize
                                         wrapMode: Text.WordWrap
                                         maximumLineCount: 2
@@ -314,7 +337,7 @@ Kirigami.ApplicationWindow {
                     }
                 }
 
-                // ABA 1: Banners & Imagens
+                // TAB 1: Banners & Images
                 Controls.ScrollView {
                     id: imagesScroll
                     clip: true
@@ -327,7 +350,7 @@ Kirigami.ApplicationWindow {
                         Kirigami.PlaceholderMessage {
                             Layout.fillWidth: true
                             visible: (backend.metadata.images || []).length === 0
-                            text: "Nenhuma imagem encontrada nesta URL"
+                            text: l10n.tr("No images found at this URL")
                         }
 
                         Repeater {
@@ -357,15 +380,17 @@ Kirigami.ApplicationWindow {
                                         spacing: 4
                                         Controls.Label {
                                             text: modelData.label + " (" + modelData.tag + ")"
+                                            textFormat: Text.PlainText
                                             font.bold: true
                                         }
                                         Controls.Label {
-                                            text: itemImg.sourceSize.width > 0 ? (itemImg.sourceSize.width + " × " + itemImg.sourceSize.height + " px") : "Carregando dimensões..."
+                                            text: itemImg.sourceSize.width > 0 ? (itemImg.sourceSize.width + " × " + itemImg.sourceSize.height + " px") : l10n.tr("Loading dimensions…")
                                             font.pointSize: Kirigami.Theme.smallFont.pointSize
                                             opacity: 0.75
                                         }
                                         Controls.Label {
                                             text: modelData.url
+                                            textFormat: Text.PlainText
                                             font.pointSize: Kirigami.Theme.smallFont.pointSize
                                             elide: Text.ElideMiddle
                                             opacity: 0.8
@@ -374,13 +399,13 @@ Kirigami.ApplicationWindow {
                                         RowLayout {
                                             spacing: 6
                                             Controls.Button {
-                                                text: "Copiar URL"
+                                                text: l10n.tr("Copy URL")
                                                 icon.name: "edit-copy"
                                                 flat: true
-                                                onClicked: backend.copyText(modelData.url, "URL da imagem")
+                                                onClicked: backend.copyText(modelData.url, l10n.tr("Image URL"))
                                             }
                                             Controls.Button {
-                                                text: "Salvar Imagem..."
+                                                text: l10n.tr("Save Image…")
                                                 icon.name: "document-save"
                                                 flat: true
                                                 onClicked: {
@@ -389,7 +414,7 @@ Kirigami.ApplicationWindow {
                                                 }
                                             }
                                             Controls.Button {
-                                                text: "Abrir"
+                                                text: l10n.tr("Open")
                                                 icon.name: "internet-web-browser"
                                                 flat: true
                                                 onClicked: backend.openExternalUrl(modelData.url)
@@ -402,13 +427,13 @@ Kirigami.ApplicationWindow {
                     }
                 }
 
-                // ABA 2: Metadados
+                // TAB 2: Metadata
                 ColumnLayout {
                     spacing: Kirigami.Units.smallSpacing
 
                     Controls.TextField {
                         Layout.fillWidth: true
-                        placeholderText: "Filtrar metadados (ex: og:, twitter:, title, description)..."
+                        placeholderText: l10n.tr("Filter metadata (e.g. og:, twitter:, title, description)…")
                         onTextChanged: root.tagQuery = text.trim().toLowerCase()
                     }
 
@@ -433,16 +458,21 @@ Kirigami.ApplicationWindow {
                                     contentItem: RowLayout {
                                         spacing: Kirigami.Units.mediumSpacing
                                         ColumnLayout {
-                                            Layout.preferredWidth: 190
+                                            Layout.fillWidth: false
+                                            Layout.preferredWidth: Kirigami.Units.gridUnit * 12
+                                            Layout.maximumWidth: Kirigami.Units.gridUnit * 12
+                                            Layout.alignment: Qt.AlignTop
                                             spacing: 2
                                             Controls.Label {
                                                 text: modelData.group
+                                                textFormat: Text.PlainText
                                                 font.pointSize: Kirigami.Theme.smallFont.pointSize
                                                 color: Kirigami.Theme.highlightColor
                                                 font.bold: true
                                             }
                                             Controls.Label {
                                                 text: modelData.key
+                                                textFormat: Text.PlainText
                                                 font.bold: true
                                                 elide: Text.ElideRight
                                                 Layout.fillWidth: true
@@ -450,14 +480,17 @@ Kirigami.ApplicationWindow {
                                         }
                                         Controls.Label {
                                             Layout.fillWidth: true
+                                            Layout.alignment: Qt.AlignVCenter
+                                            horizontalAlignment: Text.AlignLeft
                                             text: modelData.value
+                                            textFormat: Text.PlainText
                                             wrapMode: Text.WordWrap
                                             opacity: 0.9
                                         }
                                         Controls.ToolButton {
                                             icon.name: "edit-copy"
                                             Controls.ToolTip.visible: hovered
-                                            Controls.ToolTip.text: "Copiar valor"
+                                            Controls.ToolTip.text: l10n.tr("Copy value")
                                             onClicked: backend.copyText(modelData.value, modelData.key)
                                         }
                                     }

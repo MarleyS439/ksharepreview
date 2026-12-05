@@ -1,19 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright © 2026 MarleyS439 -->
 <component type="desktop-application">
   <id>io.github.marleys439.ksharepreview</id>
   <name>KSharePreview</name>
   <summary>Preview OpenGraph metadata and banner images for links on KDE Plasma</summary>
   <summary xml:lang="pt-BR">Visualize metadados OpenGraph e banners de links no KDE Plasma</summary>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>MIT</project_license>
+  <project_license>LicenseRef-proprietary=https://github.com/MarleyS439/ksharepreview/blob/main/LICENSE</project_license>
   <developer id="io.github.marleys439">
     <name>MarleyS439</name>
   </developer>
   <description>
     <p>
-      KSharePreview is a lightweight, native KDE Plasma (Qt6 / Kirigami) application to inspect
+      KSharePreview is a lightweight, native KDE Plasma (Qt 6 / Kirigami) application to inspect
       social sharing metadata (OpenGraph, Twitter/X Cards, HTML meta tags) and banner images from any URL.
     </p>
+    <p xml:lang="pt-BR">
+      O KSharePreview é um aplicativo leve e nativo para o KDE Plasma (Qt 6 / Kirigami) que inspeciona
+      os metadados de compartilhamento (OpenGraph, Twitter/X Cards, meta tags HTML) e as imagens de banner de qualquer URL.
+    </p>
+    <ul>
+      <li>See how a link looks as a large card and as a compact card</li>
+      <li xml:lang="pt-BR">Veja como um link aparece como card grande e como card compacto</li>
+      <li>List every banner, icon and favicon with its size, and copy or save it</li>
+      <li xml:lang="pt-BR">Liste todos os banners, ícones e favicons com o tamanho, e copie ou salve cada um</li>
+      <li>Filter all meta tags and copy them as JSON</li>
+      <li xml:lang="pt-BR">Filtre todas as meta tags e copie-as em JSON</li>
+    </ul>
   </description>
   <url type="homepage">https://github.com/MarleyS439/ksharepreview</url>
   <url type="bugtracker">https://github.com/MarleyS439/ksharepreview/issues</url>
@@ -21,10 +34,34 @@
   <provides>
     <binary>ksharepreview</binary>
   </provides>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Large and compact link previews</caption>
+      <caption xml:lang="pt-BR">Prévias de link grande e compacta</caption>
+      <image>https://raw.githubusercontent.com/MarleyS439/ksharepreview/main/docs/screenshots/preview.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Banners and images found on the page</caption>
+      <caption xml:lang="pt-BR">Banners e imagens encontrados na página</caption>
+      <image>https://raw.githubusercontent.com/MarleyS439/ksharepreview/main/docs/screenshots/images.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>All metadata, with a filter</caption>
+      <caption xml:lang="pt-BR">Todos os metadados, com filtro</caption>
+      <image>https://raw.githubusercontent.com/MarleyS439/ksharepreview/main/docs/screenshots/metadata.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.2.0" date="2026-12-05">
+      <description>
+        <p>Interface in English and Brazilian Portuguese, chosen from the system language. New installer with a one-line install, dry run and uninstall. From this version on, KSharePreview is proprietary software, free to download and use.</p>
+        <p xml:lang="pt-BR">Interface em inglês e português do Brasil, escolhida pelo idioma do sistema. Novo instalador com instalação em uma linha, simulação e desinstalação. A partir desta versão, o KSharePreview é software proprietário, gratuito para baixar e usar.</p>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-11-22">
       <description>
-        <p>Initial release with OpenGraph/Twitter Card previews, banner viewer/downloader, and metadata inspector.</p>
+        <p>Initial release with OpenGraph/Twitter Card previews, banner viewer/downloader, and metadata inspector. Released under the MIT license.</p>
       </description>
     </release>
   </releases>

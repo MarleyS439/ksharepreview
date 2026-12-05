@@ -1,4 +1,6 @@
-"""Extrator leve de metadados OpenGraph, Twitter Cards, HTML e imagens de banner."""
+# SPDX-License-Identifier: LicenseRef-KSharePreview-Proprietary
+# Copyright © 2026 MarleyS439. All rights reserved.
+"""Lightweight extractor for OpenGraph, Twitter Card, HTML and banner image metadata."""
 
 from __future__ import annotations
 
@@ -10,6 +12,8 @@ from typing import Any
 
 import requests
 
+from .i18n import _, accept_language_header
+
 DEFAULT_USER_AGENT = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
@@ -19,7 +23,6 @@ HEADER_PROFILES: list[dict[str, str]] = [
     {
         "User-Agent": DEFAULT_USER_AGENT,
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
         "Upgrade-Insecure-Requests": "1",
     },
     {
@@ -114,13 +117,13 @@ class _HeadMetaParser(HTMLParser):
 def normalize_url(raw_url: str) -> str:
     url = (raw_url or "").strip().strip("<>\"'\r\n\t\u200b")
     if not url:
-        raise ValueError("Informe uma URL válida.")
+        raise ValueError(_("Enter a valid URL."))
     if not url.startswith(("http://", "https://")):
         url = "https://" + url
     parsed = urllib.parse.urlsplit(url)
     if not parsed.netloc:
-        raise ValueError("URL inválida. Exemplo: https://github.com")
-    # Garante codificação segura de espaços/caracteres não-ASCII no caminho e query
+        raise ValueError(_("Invalid URL. Example: https://example.com"))
+    # Safely encode spaces and non-ASCII characters in the path and query
     clean_path = urllib.parse.quote(urllib.parse.unquote(parsed.path), safe="/:@-._~!$&'()*+,;=")
     clean_query = urllib.parse.quote(urllib.parse.unquote(parsed.query), safe="=&/:@-._~!$'()*+,;?")
     return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, clean_path, clean_query, parsed.fragment))
@@ -241,11 +244,14 @@ def parse_html_metadata(html_text: str, final_url: str, input_url: str = "", sta
 
 
 def fetch_link_metadata(raw_url: str, timeout: int = 12) -> LinkMetadata:
-    """Busca a URL e extrai metadados OpenGraph/Twitter/HTML com fallback de cabeçalhos."""
+    """Fetch the URL and extract OpenGraph/Twitter/HTML metadata, retrying with other headers."""
     url = normalize_url(raw_url)
     last_resp: requests.Response | None = None
 
-    for headers in HEADER_PROFILES:
+    for index, headers in enumerate(HEADER_PROFILES):
+        if index == 0:
+            # The browser-like profile asks for the page in the UI language
+            headers = {**headers, "Accept-Language": accept_language_header()}
         session = requests.Session()
         session.headers.clear()
         resp = session.get(url, headers=headers, timeout=timeout, allow_redirects=True)
@@ -257,7 +263,7 @@ def fetch_link_metadata(raw_url: str, timeout: int = 12) -> LinkMetadata:
 
     assert last_resp is not None
     if last_resp.status_code >= 400:
-        # Alguns sites retornam 4xx mas ainda incluem OpenGraph válido no HTML
+        # Some sites answer 4xx but still include valid OpenGraph tags in the HTML
         body_lower = (last_resp.text or "")[:8192].lower()
         if "og:title" not in body_lower and "twitter:title" not in body_lower:
             last_resp.raise_for_status()

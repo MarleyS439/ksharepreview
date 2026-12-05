@@ -1,4 +1,6 @@
-"""Backend Qt6/QObject assíncrono para o KSharePreview."""
+# SPDX-License-Identifier: LicenseRef-KSharePreview-Proprietary
+# Copyright © 2026 MarleyS439. All rights reserved.
+"""Asynchronous Qt 6 QObject backend for KSharePreview."""
 
 from __future__ import annotations
 
@@ -11,11 +13,24 @@ import requests
 from PySide6.QtCore import Property, QObject, QUrl, Signal, Slot
 from PySide6.QtGui import QDesktopServices, QGuiApplication
 
+from .i18n import _, current_language
 from .metadata import DEFAULT_USER_AGENT, fetch_link_metadata
 
 
+class Translator(QObject):
+    """Exposes the Python translations to QML as ``l10n.tr(text)``."""
+
+    @Slot(str, result=str)
+    def tr(self, text: str) -> str:
+        return _(text)
+
+    @Property(str, constant=True)
+    def language(self) -> str:
+        return current_language()
+
+
 class SharePreviewBackend(QObject):
-    """Ponte QML para buscar metadados, copiar valores e salvar imagens."""
+    """QML bridge to fetch metadata, copy values and save images."""
 
     loadingChanged = Signal()
     metadataChanged = Signal()
@@ -55,7 +70,7 @@ class SharePreviewBackend(QObject):
     def fetchUrl(self, raw_url: str) -> None:
         url = (raw_url or "").strip()
         if not url:
-            self.statusMessage.emit("Informe uma URL para analisar.", True)
+            self.statusMessage.emit(_("Enter a URL to analyze."), True)
             return
         if self._loading:
             return
@@ -83,9 +98,9 @@ class SharePreviewBackend(QObject):
             if final_u:
                 self._history = [final_u] + [u for u in self._history if u != final_u][:7]
             self.metadataChanged.emit()
-            self.statusMessage.emit(f"Metadados carregados ({len(data.get('tags', []))} tags).", False)
+            self.statusMessage.emit(_("Metadata loaded ({count} tags).").format(count=len(data.get("tags", []))), False)
         else:
-            self.statusMessage.emit(f"Erro ao buscar URL: {err_msg}", True)
+            self.statusMessage.emit(_("Could not fetch the URL: {error}").format(error=err_msg), True)
 
     @Slot(result=str)
     def pasteFromClipboard(self) -> str:
@@ -93,11 +108,11 @@ class SharePreviewBackend(QObject):
         return (cb.text() if cb else "").strip()
 
     @Slot(str, str)
-    def copyText(self, text: str, label: str = "Texto") -> None:
+    def copyText(self, text: str, label: str = "") -> None:
         cb = QGuiApplication.clipboard()
         if cb:
             cb.setText(text or "")
-            self.statusMessage.emit(f"{label} copiado para a área de transferência.", False)
+            self.statusMessage.emit(_("{label} copied to the clipboard.").format(label=label or _("Text")), False)
 
     @Slot()
     def copyMetadataJson(self) -> None:
@@ -106,7 +121,7 @@ class SharePreviewBackend(QObject):
         cb = QGuiApplication.clipboard()
         if cb:
             cb.setText(json.dumps(self._metadata, ensure_ascii=False, indent=2))
-            self.statusMessage.emit("JSON de metadados copiado.", False)
+            self.statusMessage.emit(_("Metadata JSON copied."), False)
 
     @Slot(str)
     def openExternalUrl(self, url_str: str) -> None:
@@ -127,6 +142,6 @@ class SharePreviewBackend(QObject):
             resp.raise_for_status()
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(resp.content)
-            self.statusMessage.emit(f"Imagem salva em {dest.name}", False)
+            self.statusMessage.emit(_("Image saved as {name}").format(name=dest.name), False)
         except Exception as exc:
-            self.statusMessage.emit(f"Erro ao salvar imagem: {exc}", True)
+            self.statusMessage.emit(_("Could not save the image: {error}").format(error=exc), True)
