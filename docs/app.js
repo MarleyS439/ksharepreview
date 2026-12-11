@@ -40,7 +40,7 @@
     navPrivacy: "Privacidade",
     navInstall: "Instalar",
     navApps: "Mais apps",
-    heroKicker: "Inspetor de prévias de links · nativo do KDE Plasma",
+    heroKicker: "Inspetor de prévias de links · nativo do KDE Plasma · v0.2.0",
     heroTitle: "Veja como qualquer link vai aparecer ao ser compartilhado",
     heroLead: "Cole uma URL e o KSharePreview lê os metadados OpenGraph, Twitter/X Card e HTML da página, mostra a prévia dos cards de compartilhamento, lista todos os banners e ícones com o tamanho real e permite copiar ou salvar o que encontrou. Um aplicativo leve em Python, PySide6 e Kirigami, com a aparência do Breeze.",
     ctaInstall: "Instalar",
